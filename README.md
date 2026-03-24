@@ -83,9 +83,9 @@ An Instagram-first clothing brand scaling through Meta ad strategy and community
 
 <div align="center">
 
-![Alman's GitHub Stats](https://github-readme-stats.vercel.app/api?username=YOUR_USERNAME&show_icons=true&theme=chartreuse-dark&hide_border=true&bg_color=0d0d0d&title_color=00FF9C&icon_color=00FF9C)
+![Alman's GitHub Stats](https://github-readme-stats.vercel.app/api?username=4lmxn&show_icons=true&theme=chartreuse-dark&hide_border=true&bg_color=0d0d0d&title_color=00FF9C&icon_color=00FF9C)
 
-![Top Languages](https://github-readme-stats.vercel.app/api/top-langs/?username=YOUR_USERNAME&layout=compact&theme=chartreuse-dark&hide_border=true&bg_color=0d0d0d&title_color=00FF9C)
+![Top Languages](https://github-readme-stats.vercel.app/api/top-langs/?username=4lmxn&layout=compact&theme=chartreuse-dark&hide_border=true&bg_color=0d0d0d&title_color=00FF9C)
 
 </div>
 
@@ -95,9 +95,9 @@ An Instagram-first clothing brand scaling through Meta ad strategy and community
 
 <div align="center">
 
-[![Instagram](https://img.shields.io/badge/@onlytribe.in-E4405F?style=for-the-badge&logo=instagram&logoColor=white)](https://instagram.com/onlytribe.in)
-[![LinkedIn](https://img.shields.io/badge/LinkedIn-0A66C2?style=for-the-badge&logo=linkedin&logoColor=white)](https://linkedin.com)
-[![Email](https://img.shields.io/badge/Email-D14836?style=for-the-badge&logo=gmail&logoColor=white)](mailto:your@email.com)
+[![Instagram](https://img.shields.io/badge/@almaaaann_-E4405F?style=for-the-badge&logo=instagram&logoColor=white)](https://instagram.com/almaaaann_)
+[![LinkedIn](https://img.shields.io/badge/LinkedIn-0A66C2?style=for-the-badge&logo=linkedin&logoColor=white)](https://www.linkedin.com/in/mohammedalmann/)
+[![Email](https://img.shields.io/badge/Email-D14836?style=for-the-badge&logo=gmail&logoColor=white)](mailto:almanmohd15@gmail.com)
 
 </div>
 
@@ -107,6 +107,6 @@ An Instagram-first clothing brand scaling through Meta ad strategy and community
 
 *"Think in systems. Build for scale. Move with purpose."*
 
-![Profile Views](https://komarev.com/ghpvc/?username=YOUR_USERNAME&color=00FF9C&style=flat-square&label=PROFILE+VIEWS)
+![Profile Views](https://komarev.com/ghpvc/?username=4lmxn&color=00FF9C&style=flat-square&label=PROFILE+VIEWS)
 
 </div>

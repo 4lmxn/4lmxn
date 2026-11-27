@@ -9,11 +9,11 @@
 ╚═╝  ╚═╝╚══════╝╚═╝     ╚═╝╚═╝  ╚═╝╚═╝  ╚═══╝
 ```
 
-### OT/ICS Security · Post-Quantum Cryptography · LLM Security · Founder
+### OT/ICS Security for Oil, Gas & Process Industries · Post-Quantum Cryptography · Founder
 
 **Jubail, Saudi Arabia** · CS @ KSIT (VTU), graduating Sep 2027 · Designated Partner, DVLN Solutions LLP
 
-[![Typing SVG](https://readme-typing-svg.demolab.com?font=Fira+Code&size=15&pause=1000&color=00FF9C&center=true&vCenter=true&width=560&lines=Securing+industrial+safety+systems;ML-KEM-768+%C2%B7+ML-DSA-65+%C2%B7+AES-256-GCM;Breaking+and+defending+LLMs;Open+to+cybersecurity+roles+in+Saudi+Arabia)](https://git.io/typing-svg)
+[![Typing SVG](https://readme-typing-svg.demolab.com?font=Fira+Code&size=15&pause=1000&color=00FF9C&center=true&vCenter=true&width=600&lines=Securing+emergency+shutdown+systems;IEC+61511+%C2%B7+IEC+62443+%C2%B7+TRITON-class+threats;ML-KEM-768+%C2%B7+ML-DSA-65+%C2%B7+AES-256-GCM;Open+to+OT+security+roles+in+Saudi+Arabia)](https://git.io/typing-svg)
 
 </div>
 
@@ -21,38 +21,42 @@
 
 ## ⚡ Who I Am
 
-I build security systems that run on real hardware and products that take real
-money. My focus is **the systems where a breach doesn't leak data, it moves a
-valve**: industrial control and safety systems, protected with post-quantum
-cryptography.
+I build security for **the systems where a breach doesn't leak data, it moves a
+valve**: safety instrumented systems, emergency shutdown (ESD) logic and the
+networks that carry them. I've also shipped software that real people use every day.
 
-- **OT / ICS security**: safety instrumented systems, TRITON-class threats,
-  fail-safe design, IEC 62443 / IEC 61511 concepts
-- **Applied post-quantum crypto**: ML-KEM and ML-DSA (NIST FIPS 203/204) on
-  embedded devices
-- **LLM security**: prompt-injection evaluation and the guardrails that stop it
+- **OT / ICS security**: SIS / ESD design, TRITON-class threat models, fail-safe
+  and watchdog design, IEC 61511 and IEC 62443 concepts
+- **Applied post-quantum crypto**: ML-KEM and ML-DSA (NIST FIPS 203/204) running
+  on embedded field devices (ESP32)
 - **GRC**: ISO/IEC 27001, NCA ECC, NIST CSF, mapping evidence to controls
+- **LLM security**: prompt-injection evaluation and the guardrails that stop it
 
-📍 Based in Jubail. **Open to cybersecurity internships and graduate roles in
-Saudi Arabia** (OT security, GRC, security engineering).
+📍 Based in Jubail. **Open to OT/ICS security, GRC and security engineering
+internships and graduate roles in Saudi Arabia**: oil & gas, petrochemical,
+utilities and industrial automation.
 
 ---
 
-## 🏭 Featured — SIS-01: a post-quantum safety instrumented system
+## 🏭 Featured: SIS-01, a post-quantum safety instrumented system
 
-### [**quantum-resistant-encryption**](https://github.com/4lmxn/quantum-resistant-encryption) · `Python` · `ESP32` · `Arduino`
+### [**quantum-resistant-encryption**](https://github.com/4lmxn/quantum-resistant-encryption) · `Python` · `C` · `ESP32` · `Arduino`
 
-> *A working emergency-shutdown system for industrial plant, protected end to
-> end with post-quantum cryptography, and attackable live from the dashboard.*
+> *A working emergency-shutdown system for a process plant, protected end to end
+> with post-quantum cryptography, and attackable live from the dashboard.*
 
-Modeled on the **2017 TRITON/TRISIS** attack on a Saudi petrochemical plant's
-safety controllers. The design question isn't *"can an eavesdropper read this"*
-but *"what happens when someone is already inside."*
+It is modelled on the **2017 TRITON/TRISIS** attack on a Saudi petrochemical
+plant's Triconex safety controllers. The design question is not *"can an
+eavesdropper read this"* but *"what happens when someone is already inside?"*
+
+<p align="center">
+  <img src="https://raw.githubusercontent.com/4lmxn/quantum-resistant-encryption/main/docs/dashboard.png" alt="SIS-01 operator dashboard: live temperature, trip state and valve XV-101" width="820">
+</p>
 
 ```
- sensor ──┐                               ┌── valve XV-101
- (ESP32)  │  ML-KEM-768 + ML-DSA-65 +     │  (dead-man watchdog:
-          ▼  AES-256-GCM on every link    ▲   6 s silence ⇒ close)
+ TT-101 sensor ──┐                          ┌── shutdown valve XV-101
+ (ESP32 + K-type │  ML-KEM-768 + ML-DSA-65  │  (dead-man watchdog:
+  thermocouple)  ▼  + AES-256-GCM per link  ▲   6 s silence ⇒ close)
       ┌──────────────────────────────────────┐
       │  logic solver: latching trip,        │◀── operator console (ML-DSA signed)
       │  signed heartbeat every 2 s,         │
@@ -62,19 +66,75 @@ but *"what happens when someone is already inside."*
                   attacker (10 live scenarios)
 ```
 
-- **Trips latch.** Only a signed operator reset clears them. A plant cooling
-  down is not proof the fault is gone.
-- **Losing the network closes the valve.** Cutting the cable *performs* the
-  shutdown, the exact reversal of what TRITON tried.
+**How it behaves like a real SIS, not a thermostat**
+
+- **Trips latch.** Only a signed operator reset clears them. A plant that has
+  cooled down has not proved the fault is gone.
+- **Losing the network closes the valve.** The actuator runs its own dead-man
+  watchdog, so cutting the cable *performs* the shutdown. TRITON tried to do the
+  exact opposite.
 - **A valid signature isn't enough.** A correctly signed request for an
-  11,100 °C setpoint is refused exactly like an unsigned one, because
-  authentication and safety validity are two separate gates.
-- 69 automated tests · threat model · IEC 62443 / 61511 mapping · research
-  paper in progress · team project, I'm the lead engineer.
+  11,100 °C setpoint is refused, just like an unsigned one. Authentication
+  (IEC 62443) and safety validity (IEC 61511) are two separate gates.
+- **Time-boxed, logged bypass.** Maintenance override is signed, logged and
+  auto-expires, and the trip logic re-arms when it does.
+- **The crypto is designed to fit the field device.** ML-KEM-768 + ML-DSA-65
+  compile for the ESP32 at **287 KB (21% of flash), 11% RAM**.
+
+**Attacks you can run against the live system**
+
+| Attack | Based on | Result |
+|---|---|---|
+| Silence the safety function | TRITON, 2017 | valve trips itself |
+| Forge with a leaked key | 19-day rig shutdown | forged reading ignored |
+| Insider setpoint move | Oldsmar water plant, 2021 | clamp refuses a signed absurd value |
+| Rogue node | Aliquippa, 2023 | duplicate identity refused |
+| Replay a captured command | Medtronic, 2019 | single-use nonce refuses it |
+| Forged command injection | — | GCM tag rejects it before XV-101 moves |
+| Shor / lattice / harvest-now / Grover | forward-looking | why the keys are post-quantum |
+
+**Engineering evidence:** 76 automated tests (crypto, latching trip, operator
+auth, replay, watchdog, C↔Python interop) · [threat model](https://github.com/4lmxn/quantum-resistant-encryption/blob/feat/sis-01-emergency-shutdown/docs/THREAT_MODEL.md) ·
+[safety model](https://github.com/4lmxn/quantum-resistant-encryption/blob/feat/sis-01-emergency-shutdown/docs/SAFETY_MODEL.md) · [IEC 61511 / 62443 concept mapping](https://github.com/4lmxn/quantum-resistant-encryption/blob/feat/sis-01-emergency-shutdown/docs/STANDARDS_MAPPING.md)
+(a vocabulary bridge, not a certification claim) · research paper in progress ·
+team project, I'm the lead engineer.
 
 ---
 
-## 🛡️ Open Source — Security
+## 🔨 Active Projects
+
+### [**Al Fitrah Islamic Pre-School**](https://www.alfitrahsarjapura.in) · 🟢 Live · `Next.js` · `Firebase` · `TypeScript`
+
+> *Website, admissions pipeline and school-management system for a Bengaluru pre-school*
+
+- **Public site + admissions:** enquiries and applications land in a lead pipeline
+  with automated daily follow-up digests
+- **Admin:** students, attendance with trends, fee structures and receipts,
+  content CMS, job openings, staff access and an audit log
+- **Parent portal:** a sign-in for each student, with documents, receipts and resources
+- **Run like production:** Firestore security rules, scheduled payment
+  reconciliation, weekly Firestore backups, CI with unit, emulator and
+  Playwright end-to-end tests
+
+### **Funki Network** · 🟢 Live · `Cloudflare Workers` · `D1 (SQLite)` · `React` · `TypeScript`
+
+> *Workforce-operations platform for Funki Monkey, my event-staffing company in Bengaluru*
+
+- **Ops dashboard** behind Cloudflare Access (zero-trust SSO): crew database,
+  events and staffing, sales pipeline, and network analytics
+- **Role-based access control** with six staff roles, per-route policy, contact
+  redaction and an audit trail of every staff write
+- **Crew portal** ([crew.funkimonkey.in](https://crew.funkimonkey.in)): passcode
+  login (peppered hashes, lockout, session revocation), open gigs and apply flow
+- **Consent recorded with evidence** for India's DPDP Act, before anyone gets contacted
+- Ingest from Google Sheets via Apps Script, transactional email via Resend,
+  213 automated tests in CI
+
+> Both repos are private. I'm happy to walk through the architecture: [reach out](mailto:almanmohd15@gmail.com).
+
+---
+
+## 🛡️ Open Source: Security
 
 ### [**piranha**](https://github.com/4lmxn/piranha) · `Python`
 
@@ -94,15 +154,6 @@ regex pre-filter sits in front of a fine-tuned DeBERTa-v3 classifier, the API
 is hardened with auth, rate limiting and body guards, and it ships as a pip
 package that plugs into piranha as a measurable defense.
 
-```
-        ┌──────────────┐        ┌───────────────────────────┐
-input ─▶│  Heuristic   │───────▶│   DeBERTa-v3 classifier   │──▶ allow / block
-        │ regex filter │  pass  │      (ensemble vote)      │
-        └──────────────┘        └───────────────────────────┘
-                  ▲                          │
-                  └──── piranha eval harness ┘
-```
-
 ### [**security-fundamentals-portfolio**](https://github.com/4lmxn/security-fundamentals-portfolio) · `Python`
 
 > *authlog-triage: SSH log analysis that produces audit evidence*
@@ -113,16 +164,13 @@ standard library, read-only on input.
 
 ---
 
-## 🚀 Shipping
+## 🚀 Also Shipped
 
 | Product | What it is | Stack | Status |
 |---|---|---|---|
 | **[AllYouWant](https://allyouwant-manipal.web.app)** | Grocery delivery for Manipal: OTP auth, geo-gated serviceability, POS-synced catalog | Firebase · Firestore · JS | 🟢 **Live** |
 | **[onlytribe.in](https://onlytribe.in)** | Gen-Z ethnic wear label: block-print kurtis, Meta-ads driven | Shopify (Liquid) · Meta Ads | 🟢 **Live** |
 | **DailiCart** | Milk & curd subscription delivery for apartment complexes: wallet, delivery scheduling | Flutter · Firebase · Cloud Functions | 🟡 Pre-launch |
-| **Funki Monkey** | Event-staffing workforce infra: WhatsApp channel, labour compliance enforced in the database, non-custodial payouts | Next.js · Supabase Postgres · WhatsApp Cloud API | 🟡 Building |
-
-> Product repos are private. Happy to walk through the architecture: [reach out](mailto:almanmohd15@gmail.com).
 
 ---
 
@@ -160,7 +208,7 @@ standard library, read-only on input.
 
 ```
 ┌────────────────────────────────────────────────────┐
-│  🏭 OT / ICS Security  Safety instrumented systems  │
+│  🏭 OT / ICS Security  SIS / ESD · IEC 61511/62443  │
 │                        TRITON-class threat models   │
 │                        Fail-safe & watchdog design  │
 ├────────────────────────────────────────────────────┤

@@ -50,7 +50,8 @@ plant's Triconex safety controllers. The design question is not *"can an
 eavesdropper read this"* but *"what happens when someone is already inside?"*
 
 <p align="center">
-  <img src="https://raw.githubusercontent.com/4lmxn/quantum-resistant-encryption/main/docs/dashboard.png" alt="SIS-01 operator dashboard: live temperature, trip state and valve XV-101" width="820">
+  <img src="assets/sis01-dashboard.png" alt="SIS-01 dashboard after all 20 attacks: plant shut down and latched, valve XV-101 closed, 15 blocked and 0 got through" width="860">
+  <br><sub>After running all 20 attacks: 15 blocked, 0 got through. The forged 250 °C reading was ignored, and the valve closed and latched.</sub>
 </p>
 
 ```
@@ -63,7 +64,7 @@ eavesdropper read this"* but *"what happens when someone is already inside?"*
       │  bounded setpoint policy             │──▶ dashboard (PIN-gated, holds no key)
       └──────────────────────────────────────┘
                        ▲
-                  attacker (10 live scenarios)
+                  attacker (20 live scenarios)
 ```
 
 **How it behaves like a real SIS, not a thermostat**
@@ -81,7 +82,7 @@ eavesdropper read this"* but *"what happens when someone is already inside?"*
 - **The crypto is designed to fit the field device.** ML-KEM-768 + ML-DSA-65
   compile for the ESP32 at **287 KB (21% of flash), 11% RAM**.
 
-**Attacks you can run against the live system**
+**20 attacks you can run against the live system** (one click runs them all and keeps score)
 
 | Attack | Based on | Result |
 |---|---|---|
@@ -91,6 +92,9 @@ eavesdropper read this"* but *"what happens when someone is already inside?"*
 | Rogue node | Aliquippa, 2023 | duplicate identity refused |
 | Replay a captured command | Medtronic, 2019 | single-use nonce refuses it |
 | Forged command injection | — | GCM tag rejects it before XV-101 moves |
+| Replay, nonce reuse, stale command, key downgrade | freshness & session gaps | refused |
+| Malformed / oversized packets | bad input | rejected |
+| Unsigned control path, solver or valve offline | fail-safe behaviour | fails to the safe state |
 | Shor / lattice / harvest-now / Grover | forward-looking | why the keys are post-quantum |
 
 **Engineering evidence:** 76 automated tests (crypto, latching trip, operator
